@@ -30,12 +30,40 @@ A Discord bot to control your Aternos Minecraft server using slash commands. Bui
 
 #### 1. Install Python 3.11
 
+First, check if Python 3.11+ is already installed:
 ```bash
-# Update package list
-sudo apt update
+python3 --version
+```
 
-# Install Python 3.11 and required packages
+**If Python 3.11 or newer is already installed**, skip to step 2.
+
+**If you need to install Python 3.11**, try these methods:
+
+**Method 1: Direct installation (Ubuntu 23.04+)**
+```bash
+sudo apt update
 sudo apt install python3.11 python3.11-venv python3-pip git -y
+```
+
+**Method 2: Using deadsnakes PPA (Ubuntu 22.04 and older)**
+```bash
+sudo apt update
+sudo apt install software-properties-common -y
+sudo add-apt-repository ppa:deadsnakes/ppa -y
+sudo apt update
+sudo apt install python3.11 python3.11-venv python3-pip git -y
+```
+
+**Method 3: If above methods fail, use your system's Python 3**
+```bash
+# Check Python version
+python3 --version
+
+# Install venv and pip for your Python version
+sudo apt update
+sudo apt install python3-venv python3-pip git -y
+
+# Use 'python3' instead of 'python3.11' in all following commands
 ```
 
 #### 2. Clone or Download the Project
@@ -51,8 +79,10 @@ cd ~/aternos-bot
 #### 3. Install Dependencies
 
 ```bash
-# Create a virtual environment
+# Create a virtual environment (use python3.11 or python3 based on what you installed)
 python3.11 -m venv venv
+# OR if using system Python 3:
+# python3 -m venv venv
 
 # Activate the virtual environment
 source venv/bin/activate
@@ -104,7 +134,7 @@ ATERNOS_PASSWORD=your_aternos_password
 source venv/bin/activate
 
 # Run the bot
-python3.11 bot.py
+python bot.py
 ```
 
 #### Run as a Background Service (Recommended)
@@ -128,7 +158,7 @@ Type=simple
 User=YOUR_USERNAME
 WorkingDirectory=/home/YOUR_USERNAME/aternos-bot
 Environment="PATH=/home/YOUR_USERNAME/aternos-bot/venv/bin"
-ExecStart=/home/YOUR_USERNAME/aternos-bot/venv/bin/python3.11 bot.py
+ExecStart=/home/YOUR_USERNAME/aternos-bot/venv/bin/python bot.py
 Restart=always
 RestartSec=10
 
@@ -181,7 +211,7 @@ screen -S aternos-bot
 
 # Run the bot
 source venv/bin/activate
-python3.11 bot.py
+python bot.py
 
 # Detach from screen: Press Ctrl+A, then D
 
