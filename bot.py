@@ -13,7 +13,6 @@ ATERNOS_USERNAME = os.getenv('ATERNOS_USERNAME')
 ATERNOS_PASSWORD = os.getenv('ATERNOS_PASSWORD')
 
 intents = discord.Intents.default()
-intents.message_content = True
 
 bot = commands.Bot(command_prefix='!', intents=intents)
 
