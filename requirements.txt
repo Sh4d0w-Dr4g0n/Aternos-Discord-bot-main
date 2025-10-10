@@ -1,4 +1,4 @@
 discord.py>=2.6.4
 python-dotenv>=1.1.1
 aiohttp>=3.13.0
-radial>=0.1.0
+python-aternos>=3.0.6

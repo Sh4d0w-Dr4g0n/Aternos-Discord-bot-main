@@ -1,7 +1,7 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-import radial
+import python_aternos as aternos
 import asyncio
 import os
 from dotenv import load_dotenv
@@ -27,8 +27,7 @@ async def on_ready():
     
     try:
         print('Logging into Aternos...')
-        aternos_client = radial.Client()
-        aternos_client.login(ATERNOS_USERNAME, ATERNOS_PASSWORD)
+        aternos_client = aternos.Client.from_credentials(ATERNOS_USERNAME, ATERNOS_PASSWORD)
         
         servers = aternos_client.list_servers()
         if servers:
