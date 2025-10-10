@@ -49,6 +49,8 @@ The bot is designed to run on a Lubuntu server with detailed instructions provid
 - 2025-10-10: Created comprehensive deployment documentation for Lubuntu
 - 2025-10-10: Discord bot successfully deployed with 5 synced commands (/start, /stop, /status, /players, /info)
 - 2025-10-10: Added warnings about python-aternos library compatibility issues with current Aternos security measures
+- 2025-10-10: Created Docker deployment solution to solve lxml build issues on newer Ubuntu versions
+- 2025-10-10: Added Docker Compose configuration for easy deployment and management
 
 ## User Preferences
 None specified yet.

@@ -26,7 +26,46 @@ A Discord bot to control your Aternos Minecraft server using slash commands. Bui
 - An Aternos account with at least one server
 - A Discord bot token ([Create one here](https://discord.com/developers/applications))
 
-### Installation on Lubuntu Server
+### Installation Options
+
+You can deploy this bot using either **Docker (Recommended)** or **Manual Installation**.
+
+---
+
+## 🐳 Docker Installation (Recommended - No Dependency Issues!)
+
+Docker completely eliminates all lxml and dependency problems. See **[DOCKER_SETUP.md](DOCKER_SETUP.md)** for full instructions.
+
+**Quick Start:**
+```bash
+# Install Docker
+sudo apt-get update && sudo apt-get install -y docker.io docker-compose
+
+# Setup bot
+mkdir -p ~/aternos-bot && cd ~/aternos-bot
+# Copy bot files here (Dockerfile, docker-compose.yml, bot.py, requirements.txt)
+
+# Create .env with your credentials
+nano .env
+
+# Build and run
+docker-compose build
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+```
+
+**Benefits:**
+- ✅ Zero dependency issues
+- ✅ No lxml build problems
+- ✅ Auto-restart on crashes
+- ✅ Auto-start on system boot
+- ✅ Easy to manage and update
+
+---
+
+## 📋 Manual Installation on Lubuntu Server
 
 #### 1. Install Python 3.11
 
