@@ -210,11 +210,21 @@ screen -X -S aternos-bot quit
 
 ## Important Notes
 
-⚠️ **Warning**: Using automated tools with Aternos is against their Terms of Service. Your account may be banned.
+⚠️ **Critical Warnings**:
 
-- The bot connects to the first Aternos server in your account
-- Only one user can control the server through the bot
-- Server startup may take several minutes depending on Aternos queue
+1. **Terms of Service Violation**: Using automated tools with Aternos is against their Terms of Service. Your account may be banned.
+
+2. **python-aternos Library Issues**: As of 2024-2025, the python-aternos library may have compatibility issues due to:
+   - Aternos implementing Cloudflare protection
+   - Changes to Aternos' private API
+   - CAPTCHA requirements
+   
+   If you encounter errors like `'ip'` KeyError or login failures, the library may not work with current Aternos security measures. Consider alternative solutions or manual server management.
+
+3. **Functionality Notes**:
+   - The bot connects to the first Aternos server in your account
+   - Only one user can control the server through the bot
+   - Server startup may take several minutes depending on Aternos queue
 
 ## License
 

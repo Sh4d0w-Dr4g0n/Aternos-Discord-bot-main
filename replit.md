@@ -47,6 +47,8 @@ The bot is designed to run on a Lubuntu server with detailed instructions provid
 - 2025-10-10: Initial project setup with Discord slash commands
 - 2025-10-10: Integrated python-aternos library for server control
 - 2025-10-10: Created comprehensive deployment documentation for Lubuntu
+- 2025-10-10: Discord bot successfully deployed with 5 synced commands (/start, /stop, /status, /players, /info)
+- 2025-10-10: Added warnings about python-aternos library compatibility issues with current Aternos security measures
 
 ## User Preferences
 None specified yet.

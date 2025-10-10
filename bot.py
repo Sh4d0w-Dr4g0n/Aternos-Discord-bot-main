@@ -26,9 +26,10 @@ async def on_ready():
     
     try:
         print('Logging into Aternos...')
-        aternos_client = aternos.Client.from_credentials(ATERNOS_USERNAME, ATERNOS_PASSWORD)
+        aternos_client = aternos.Client()
+        aternos_client.login(ATERNOS_USERNAME, ATERNOS_PASSWORD)
         
-        servers = aternos_client.list_servers()
+        servers = aternos_client.account.list_servers()
         if servers:
             server = servers[0]
             print(f'Connected to Aternos server: {server.domain}')
