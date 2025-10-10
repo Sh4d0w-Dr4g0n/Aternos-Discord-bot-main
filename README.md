@@ -224,6 +224,34 @@ screen -X -S aternos-bot quit
 
 ## Troubleshooting
 
+### lxml Installation Fails (Building wheel error)
+
+**This is the most common installation issue!** The python-aternos library requires lxml, which needs C libraries to compile.
+
+**Solution - Install system dependencies first:**
+```bash
+sudo apt-get update
+sudo apt-get install -y \
+    libxml2-dev \
+    libxslt1-dev \
+    python3-dev \
+    build-essential \
+    zlib1g-dev
+```
+
+Then retry installing the requirements:
+```bash
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Alternative solution (use pre-compiled system package):**
+```bash
+sudo apt-get install python3-lxml
+# Then install other requirements
+pip install discord.py python-dotenv aiohttp python-aternos
+```
+
 ### Bot doesn't respond to commands
 - Make sure you've invited the bot with the correct permissions
 - Ensure slash commands are synced (check bot startup logs)
@@ -235,8 +263,9 @@ screen -X -S aternos-bot quit
 - Note: Aternos may detect and block automated access
 
 ### Python version issues
-- Ensure you're using Python 3.11: `python3.11 --version`
+- Ensure you're using Python 3.8+: `python3 --version`
 - Make sure the virtual environment is activated
+- If using Python 3.13, ensure you have lxml >= 5.3.0
 
 ## Important Notes
 
