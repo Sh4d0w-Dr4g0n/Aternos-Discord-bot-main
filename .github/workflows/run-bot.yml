@@ -1,5 +1,4 @@
-
-name: Run Aternos Discord Bot
+name: Run Discord Minecraft Helper (temporary)
 
 on:
   workflow_dispatch:
@@ -8,39 +7,35 @@ permissions:
   contents: read
 
 concurrency:
-  group: aternos-discord-bot
+  group: discord-minecraft-helper
   cancel-in-progress: true
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-
     env:
       DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-      ATERNOS_USERNAME: ${{ secrets.ATERNOS_USERNAME }}
-      ATERNOS_PASSWORD: ${{ secrets.ATERNOS_PASSWORD }}
-
+      MINECRAFT_SERVER_ADDRESS: ${{ vars.MINECRAFT_SERVER_ADDRESS }}
+      MINECRAFT_EDITION: ${{ vars.MINECRAFT_EDITION }}
+      ATERNOS_PANEL_URL: ${{ vars.ATERNOS_PANEL_URL }}
+      DISCORD_GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt
 
-      - name: Validate secrets
-        run: |
-          test -n "$DISCORD_TOKEN"
-          test -n "$ATERNOS_USERNAME"
-          test -n "$ATERNOS_PASSWORD"
-          echo "Secrets configured"
+      - name: Validate bot token
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+        run: test -n "$DISCORD_TOKEN"
 
-      - name: Launch Discord bot
+      - name: Run Discord bot
         run: python -u bot.py
